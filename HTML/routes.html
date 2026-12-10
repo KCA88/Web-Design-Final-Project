@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Routes - GBP</title>
+    <link rel="stylesheet" href="CSS/websitestyle.css">
+    <link href="https://api.mapbox.com/mapbox-gl-js/v3.36.0/mapbox-gl.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- LEFT SIDEBAR -->
+    <header id="topmenu">
+
+        <!--WEBSITE BRANDING-->
+        <div class="brand">
+            <div class="logo">GBP</div>
+            <div class="website-name">
+                <h3>Grenada Bus Platform</h3>
+                <p>PUBLIC TRANSPORT DEMO</p>
+            </div>
+        </div>
+
+        <!--SIDEBAR NAVIGATION-->
+        <nav>
+            <ul>
+
+                <li>
+                    <a href="index.html">
+                        ▦ Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="routes.html" class="active">
+                        ↔ Bus Routes
+                    </a>
+                </li>
+                <li>
+                    <a href="stops.html">
+                        ⌖ Stop Directory
+                    </a>
+                </li>
+                <li>
+                    <a href="terminal.html">
+                        ▣ Bus Terminal
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!--SIDEBAR INFORMATION-->
+        <div class="sidebar-footer">
+            <p>Grenada Bus Platform</p>
+            <small>Sample Transportation System</small>
+        </div>
+    </header>
+
+    <!-- MAIN WEBSITE CONTENT -->
+
+    <main>
+
+        <!-- TOP PAGE HEADER -->
+        <header class="page-header">
+            <div>
+                <h2>Bus Routes</h2>
+                <p>Manage and explore available bus routes</p>
+            </div>
+
+            <div class="search-box">
+                <input type="search" placeholder="Search routes or stops..." aria-label="Search routes or stops">
+            </div>
+
+            <button id="theme-toggle" class="theme-toggle">
+                🌙 Dark Mode
+            </button>
+        </header>
+
+        <!-- ROUTE MANAGEMENT WORKSPACE -->
+        <div class="workspace">
+
+            <!--LEFT MANAGEMENT PANEL-->
+            <section class="left-panel">
+                <div class="panel-title">
+                    <h2>Create / Manage Routes</h2>
+                    <p>
+                        Select a route and manage its stops.
+                    </p>
+                </div>
+
+                <!--ROUTE SELECTION-->
+                <h3>Select Bus Route</h3>
+                <select id="routeChoice" onchange="displayRoute()" >
+                        <option value="">Loading routes...</option>
+                </select>
+                <hr>
+
+                <!--ADD NEW STOP-->
+                <h3>Add a New Stop</h3>
+                <p>
+                    Enter the name of a new stop to add it to the selected route.
+                </p>
+                <input id="newStop" type="text" placeholder="Enter stop name" >
+                <button type="button" onclick="addStop()" class="primary-btn"> + Add Stop </button>
+            </section>
+
+            <!--RIGHT MANAGEMENT PANEL-->
+            <div class="right-panel">
+
+                <!-- ROUTE INFORMATION -->
+                <section class="stop-panel">
+                    <h2>Route Information</h2>
+                    <p>
+                        Select a bus route from the management panel to view its stops in their correct travel order.
+                    </p>
+                    <hr>
+                    <h3>Available Routes</h3>
+                    <ul id="availableRoutes"></ul>
+                </section>
+
+                <!-- ROUTE STOPS -->
+                <section class="stop-panel">
+                    <h2>Route Stops</h2>
+                    <p>
+                        Stops are displayed in travel order, from the first stop to the last.
+                    </p>
+                    <hr>
+                    <ul id="routeList"></ul>
+
+                <!-- GRENADA ROUTE MAP -->
+                <section class="stop-panel">
+                    <h2>Grenada Route Map</h2>
+                    <p>View the selected bus route on the map.</p>
+                    <div id="grenadaMap"></div>
+                        <p id="routeDetails">
+                            Select a route to calculate its road distance.
+                        </p>
+                </section>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!--FOOTER-->
+    <footer class="footer">
+        <p>
+            &copy; <span id="year"></span>
+            Grenada Bus Platform Programming Project.
+            Made by Kayden Andrew of Class IT2B.
+        </p>
+        <span>SAMPLE DATA ONLY. NOT OFFICIAL SERVICE</span>
+    </footer>
+
+    <!-- JAVASCRIPT FILES -->
+    <script src="Java/dataStructures.js"></script>
+    <script src="Java/algorithms.js"></script>
+    <script src="Java/app.js"></script>
+    <script src="Java/theme.js"></script>
+
+    <!-- MAPBOX -->
+    <script src="https://api.mapbox.com/mapbox-gl-js/v3.36.0/mapbox-gl.js"></script>
+    <script src="Java/routeMap.js"></script>
+
+
+    <!--AUTOMATIC YEAR-->
+    <script>
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+    </script>
+</body>
+</html>
